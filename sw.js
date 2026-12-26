@@ -1,5 +1,5 @@
-const CACHE='3d-viewer-01be6e9620b1';
-const ASSETS=["./THIRD_PARTY_LICENSES.txt","./assets/check.worker-U5qAhSfk.js","./assets/index-B-FneOby.js","./assets/index-L6TqkDgB.css","./assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE='3d-viewer-f1c53f29bc1a';
+const ASSETS=["./THIRD_PARTY_LICENSES.txt","./assets/check.worker-U5qAhSfk.js","./assets/index-DAAPv6l1.js","./assets/index-L6TqkDgB.css","./assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('3d-viewer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;event.respondWith(caches.open(CACHE).then(async c=>{if(event.request.mode==='navigate'){try{return await fetch(event.request)}catch{return await c.match('./index.html')||Response.error()}}return await c.match(event.request)||fetch(event.request)}));});
